@@ -30,5 +30,6 @@ CMD [ \
         -c 'model_providers.ollama-openai.name=\"OpenAI Compatible\"' \
         -c 'model_providers.ollama-openai.base_url=\"http://host.containers.internal:11434/v1\"' \
         -c 'model_providers.ollama-openai.wire_api=\"responses\"' \
+        -c 'tui.show_tooltips=false' \
         -m 'ornith-1.5:35b-128k'" \
 ]
