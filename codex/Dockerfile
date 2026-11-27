@@ -21,4 +21,14 @@ RUN tar --extract --gzip --file=/tmp/app.tar.gz --directory=/app
 VOLUME ["/app/mnt"]
 VOLUME ["/root/.codex"]
 
-CMD ["/bin/bash"]
+ENTRYPOINT ["/bin/bash", "-c"]
+CMD [ \
+    "/app/codex-x86_64-unknown-linux-musl \
+        --no-daemon \
+        --dangerously-bypass-approvals-and-sandbox \
+        -c 'model_provider=\"ollama-openai\"' \
+        -c 'model_providers.ollama-openai.name=\"OpenAI Compatible\"' \
+        -c 'model_providers.ollama-openai.base_url=\"http://host.containers.internal:11434/v1\"' \
+        -c 'model_providers.ollama-openai.wire_api=\"responses\"' \
+        -m 'ornith-1.5:35b-128k'" \
+]
