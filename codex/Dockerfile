@@ -13,7 +13,7 @@ RUN apt-get update && \
     apt-get install curl -y
 
 RUN curl -L \
-    https://github.com/openai/codex/releases/download/rust-${VERSION}/codex-x86_64-unknown-linux-musl.tar.gz \
+    https://github.com/openai/codex/releases/download/rust-${VERSION}/codex-package-x86_64-unknown-linux-musl.tar.gz \
     -o /tmp/app.tar.gz 
 
 RUN tar --extract --gzip --file=/tmp/app.tar.gz --directory=/app
@@ -23,7 +23,7 @@ VOLUME ["/root/.codex"]
 
 ENTRYPOINT ["/bin/bash", "-c"]
 CMD [ \
-    "/app/codex-x86_64-unknown-linux-musl \
+    "/app/bin/codex \
         --no-daemon \
         --dangerously-bypass-approvals-and-sandbox \
         -c 'model_provider=\"ollama-openai\"' \
